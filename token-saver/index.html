@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Token-Saver — Claude Code plugin that cuts screenshot and log tokens | Sandbox Digital Labs</title>
+    <meta name="description" content="Token-Saver is a free, open-source Claude Code plugin for macOS. Claude reads screenshots as on-device OCR text and long logs as one-page maps, so a screenshot costs ~230 tokens instead of ~1,500. Nothing leaves your Mac." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://sandboxdigitallabs.com/token-saver/" />
+    <meta property="og:title" content="Token-Saver — read text instead of pixels in Claude Code" />
+    <meta property="og:description" content="A free, open-source Claude Code plugin for macOS. Screenshots become on-device OCR text and long logs become one-page maps. Nothing leaves your Mac." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sandboxdigitallabs.com/token-saver/" />
+    <meta property="og:site_name" content="Sandbox Digital Labs" />
+    <meta property="og:image" content="https://sandboxdigitallabs.com/assets/token-saver-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Token-Saver: Claude reads text instead of pixels. A screenshot drops from about 1,500 tokens to about 230." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Token-Saver — read text instead of pixels in Claude Code" />
+    <meta name="twitter:description" content="Free, open-source Claude Code plugin for macOS. Screenshots as on-device OCR text, long logs as one-page maps." />
+    <meta name="twitter:image" content="https://sandboxdigitallabs.com/assets/token-saver-og.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="ts-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Sandbox Digital Labs home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Sandbox Digital Labs</span></a>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle><span class="nav-toggle-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+          <ul id="nav-menu" class="nav-menu" data-nav-menu>
+            <li><a aria-current="page" href="/token-saver/">Token-Saver</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a class="btn btn-small" href="https://github.com/resp76/token-saver">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section page-hero product-hero">
+        <div class="container product-layout">
+          <div>
+            <p class="kicker">Token-Saver · Claude Code plugin</p>
+            <h1>Claude reads text, <span class="accent">not pixels.</span></h1>
+            <p class="lead">Token-Saver is a free Claude Code plugin for your Mac. When Claude opens a screenshot, it gets the on-screen text instead of the image. When it opens a long log, it gets a one-page map instead of every line. You spend your tokens on the work, not on pictures of it.</p>
+            <div class="hero-ctas">
+              <a class="btn" href="#install">Install Token-Saver</a>
+              <a class="btn btn-ghost" href="https://github.com/resp76/token-saver">View on GitHub</a>
+            </div>
+            <p class="availability-note">Free and open source (MIT). Runs on your Mac with Apple’s on-device text recognition. Nothing is uploaded and no extra API calls are made.</p>
+          </div>
+          <figure class="ts-savings">
+            <img src="/assets/token-saver-icon.svg" alt="" width="64" height="64" />
+            <figcaption>Measured on 30 days of real sessions</figcaption>
+            <table>
+              <caption class="sr-only">Estimated tokens per read, before and after Token-Saver</caption>
+              <thead><tr><th scope="col">Read</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">iPhone simulator screen</th><td>~1,500</td><td>~230</td></tr>
+                <tr><th scope="row">4 simulator screens</th><td>~6,000</td><td>~110</td></tr>
+                <tr><th scope="row">365-line tool output</th><td>~8,560</td><td>~2,200</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+      </section>
+
+      <section id="how" class="section section-alt">
+        <div class="container content-narrow">
+          <p class="kicker">What it does</p>
+          <h2>Smaller reads, same Read tool</h2>
+          <ol class="workflow-list">
+            <li><strong>Screenshots become text.</strong><span>For a png, jpg, heic or webp, Claude first gets the on-screen text with positions, the image size and one small preview. Need the real pixels? Claude reads the same path again.</span></li>
+            <li><strong>Long logs become maps.</strong><span>Logs and saved tool output over about 12 KB arrive as one page: line count, an outline with line numbers, the unique errors and warnings, and the head and tail. Claude then reads only the lines it needs.</span></li>
+            <li><strong>A heads-up before an expensive turn.</strong><span>Come back to a big session after an hour and a toast tells you the prompt cache has lapsed, so a fresh session may be cheaper. Past 150k tokens, a status-line note appears.</span></li>
+          </ol>
+          <p class="availability-note">Small images, ranged reads and anything that fails to prep go straight through as normal. Put <code>layout</code> in a file name to always send the real image, for layout and colour bugs.</p>
+        </div>
+      </section>
+
+      <section id="install" class="section">
+        <div class="container content-narrow">
+          <p class="kicker">Install</p>
+          <h2>One command in Claude Code</h2>
+          <p class="lead">At the prompt of a terminal Claude Code session, run:</p>
+          <pre class="ts-code"><code>/plugin install token-saver --marketplace resp76/token-saver</code></pre>
+          <p class="lead">Answer <code>y</code> to add the marketplace, then pick a scope. User scope loads it in every session. From a shell instead:</p>
+          <pre class="ts-code"><code>claude plugin install token-saver --marketplace resp76/token-saver</code></pre>
+          <p class="lead">In the Claude desktop app, click <strong>+</strong> next to the prompt box, then <strong>Plugins</strong>, <strong>Add marketplace</strong> with <code>resp76/token-saver</code>, then <strong>Add plugin</strong>.</p>
+          <p class="availability-note">Requires macOS with the Xcode command line tools (<code>swiftc</code> and <code>python3</code>), plus <code>ffmpeg</code> for multi-image contact sheets and video. On other systems, images are read whole as usual and log maps still work wherever <code>python3</code> is installed.</p>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container product-detail-grid">
+          <article>
+            <p class="kicker">Private by design</p>
+            <h2>Everything stays on your Mac</h2>
+            <p>Text recognition uses Apple’s Vision framework on-device, and logs are mapped by a local script. Summaries and previews are written to your own temp folder, readable only by your macOS user, and deleted after a day.</p>
+          </article>
+          <article>
+            <p class="kicker">See the savings</p>
+            <h2>Every read, counted</h2>
+            <p>Start Claude Code with <code>TOKEN_SAVER_DEBUG=1</code> and each prepped read adds a line like “screen.png: ~1,500 → ~230 tokens; ~3,810 saved so far”. The numbers are estimates, and text-only reads miss layout and colour, so Claude re-reads the image when those matter.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section product-band">
+        <div class="container band-inner">
+          <div><p class="kicker">Open source</p><h2>Read the code, file an issue</h2><p>Token-Saver is MIT licensed. The README covers the scripts on their own, updating and developing.</p></div>
+          <a class="btn" href="https://github.com/resp76/token-saver">Token-Saver on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left"><a class="brand brand-footer" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Sandbox Digital Labs</span></a><p class="muted">Software design &amp; engineering.</p><p class="muted legal-identity">Sandbox Digital Labs LLC · <a href="mailto:contact@sandboxdigitallabs.com">contact@sandboxdigitallabs.com</a></p></div>
+        <div class="footer-right"><a href="/token-saver/">Token-Saver</a><a href="/promptcept/">PromptCept</a><a href="/peek-qr/">Peek QR</a><a href="https://github.com/resp76/token-saver/issues">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></div>
+      </div>
+      <div class="container footer-bottom"><p class="muted">© <span id="year"></span> Sandbox Digital Labs LLC. All rights reserved.</p><p class="muted"><a href="#main">Back to top</a></p></div>
+    </footer>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Token-Saver","applicationCategory":"DeveloperApplication","operatingSystem":"macOS","description":"A free, open-source Claude Code plugin that reads screenshots as on-device OCR text and long logs as one-page maps.","url":"https://sandboxdigitallabs.com/token-saver/","downloadUrl":"https://github.com/resp76/token-saver","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Sandbox Digital Labs","url":"https://sandboxdigitallabs.com/"}}</script>
+    <script src="/script.js"></script>
+  </body>
+</html>

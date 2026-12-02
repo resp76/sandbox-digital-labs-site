@@ -492,3 +492,39 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
 }
 
 .legal-identity { margin-top: 6px; font-size: 13px; }
+
+/* Token-Saver ------------------------------------------------------------- */
+.ts-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--panel-strong);
+}
+.ts-code {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: #1f2a37;
+  color: #f5f7fa;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ts-page .ts-code code { padding: 0; background: none; color: inherit; font-size: 15px; line-height: 1.6; }
+.ts-savings {
+  margin: 0;
+  padding: 26px;
+  border-radius: 30px;
+  background: #1f2a37;
+  color: #f5f7fa;
+  box-shadow: var(--shadow);
+}
+.ts-savings img { display: block; border-radius: 14px; }
+.ts-savings figcaption { margin: 16px 0 10px; color: #c9d5e2; font-size: 13px; font-weight: 800; }
+.ts-savings table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ts-savings th, .ts-savings td { padding: 10px 0; text-align: left; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.ts-savings thead th { color: #c9d5e2; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; border-top: 0; }
+.ts-savings tbody th { font-weight: 700; padding-right: 10px; }
+.ts-savings td { white-space: nowrap; padding-left: 10px; text-align: right; }
+.ts-savings td:last-child { color: #f5b942; font-weight: 900; }

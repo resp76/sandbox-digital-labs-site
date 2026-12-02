@@ -19,6 +19,7 @@ const pages = {
   cleaningInvoice: 'cleaning-invoice/index.html',
   cleanBillPrivacy: 'cleaning-invoice/privacy/index.html',
   cleanBillSupport: 'cleaning-invoice/support/index.html',
+  tokenSaver: 'token-saver/index.html',
 };
 
 function assertPage(relative, canonicalPath) {
@@ -222,4 +223,18 @@ test('the CleanBill support page (the App Store Support URL) is public, listed, 
   for (const answer of [/Restore purchases/, /Invoice again/, /Send reminder/, /never takes a cut/, /3 invoices or estimates are free/])
     assert.match(support, answer);
   assert.match(support, /href="\/cleaning-invoice\/privacy\/"/);
+});
+
+test('the Token-Saver page is public, listed, linked from the homepage, and shares a 1200x630 image', () => {
+  const html = assertPage(pages.tokenSaver, '/token-saver/');
+  assert.match(read('sitemap.xml'), /token-saver\//);
+  const home = read(pages.home);
+  assert.match(home, /<h2>Token-Saver<\/h2>/, 'homepage products must list Token-Saver');
+  assert.match(home, /href="\/token-saver\/"/);
+  for (const page of [home, html]) assert.ok(page.includes('href="https://github.com/resp76/token-saver"'), 'must link to the GitHub repo');
+  assert.ok(html.includes('/plugin install token-saver --marketplace resp76/token-saver'), 'must show the install command');
+  assert.match(html, /<meta property="og:image" content="https:\/\/sandboxdigitallabs\.com\/assets\/token-saver-og\.png"/);
+  const png = readFileSync(path.join(root, 'assets/token-saver-og.png'));
+  assert.equal(png.readUInt32BE(16), 1200, 'share image must be 1200 wide');
+  assert.equal(png.readUInt32BE(20), 630, 'share image must be 630 tall');
 });
