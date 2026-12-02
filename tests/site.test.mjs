@@ -14,6 +14,7 @@ const pages = {
   siteTerms: 'terms/index.html',
   accessibility: 'accessibility/index.html',
   peekQr: 'peek-qr/index.html',
+  tokenSaver: 'token-saver/index.html',
   peekQrPrivacy: 'peek-qr/privacy/index.html',
   peekQrTerms: 'peek-qr/terms/index.html',
   cleaningInvoice: 'cleaning-invoice/index.html',
@@ -222,4 +223,21 @@ test('the CleanBill support page (the App Store Support URL) is public, listed, 
   for (const answer of [/Restore purchases/, /Invoice again/, /Send reminder/, /never takes a cut/, /3 invoices or estimates are free/])
     assert.match(support, answer);
   assert.match(support, /href="\/cleaning-invoice\/privacy\/"/);
+});
+
+
+test('Token-Saver is listed with free Mac plugin metadata and install commands', () => {
+  const html = assertPage(pages.tokenSaver, '/token-saver/');
+  assert.match(read('sitemap.xml'), /https:\/\/sandboxdigitallabs\.com\/token-saver\//);
+  assert.match(read(pages.home), /href="\/token-saver\/"/);
+  assert.match(html, /Estimates from one user's 30 days of transcripts/);
+  assert.match(html, /claude plugin install token-saver --marketplace resp76\/token-saver/);
+  assert.match(html, /\/plugin install token-saver --marketplace resp76\/token-saver/);
+  assert.match(html, /claude plugin marketplace update token-saver/);
+  assert.match(html, /claude plugin update token-saver@token-saver/);
+  assert.doesNotMatch(html, /\bstyle=|<script(?![^>]*type="application\/ld\+json"|[^>]*src=)/i);
+  const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+  assert.equal(data.operatingSystem, 'macOS');
+  assert.equal(data.offers.price, '0');
+  assert.equal(data.codeRepository, 'https://github.com/resp76/token-saver');
 });

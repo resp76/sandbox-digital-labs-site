@@ -492,3 +492,11 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
 }
 
 .legal-identity { margin-top: 6px; font-size: 13px; }
+
+/* Token-Saver documentation */
+.token-saver-page pre { max-width: 100%; overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0, 0, 0, 0.02); }
+.token-saver-page code { overflow-wrap: anywhere; }
+.token-saver-table { max-width: 100%; overflow-x: auto; margin: 24px 0; }
+.token-saver-table table { width: 100%; border-collapse: collapse; }
+.token-saver-table caption { text-align: left; font-weight: 800; margin-bottom: 12px; }
+.token-saver-table th, .token-saver-table td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; }
