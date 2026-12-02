@@ -239,5 +239,30 @@ test('Token-Saver is listed with free Mac plugin metadata and install commands',
   const data = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
   assert.equal(data.operatingSystem, 'macOS');
   assert.equal(data.offers.price, '0');
+  const imageUrl = 'https://sandboxdigitallabs.com/assets/token-saver-og.png';
+  for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
+    assert.ok(html.includes(`<meta ${attribute} content="${imageUrl}" />`));
+  }
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /<meta property="og:image:width" content="1200"/);
+  assert.match(html, /<meta property="og:image:height" content="630"/);
+  for (const attribute of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
+    assert.ok(new RegExp(`<meta ${attribute} content="[^">]+"`).test(html));
+  }
+  const imagePath = path.join(root, 'assets/token-saver-og.png');
+  assert.ok(existsSync(imagePath));
+  const png = readFileSync(imagePath);
+  assert.deepEqual(png.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  assert.equal(png.readUInt32BE(8), 13);
+  assert.equal(png.toString('ascii', 12, 16), 'IHDR');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  for (const organization of [data.author, data.publisher]) {
+    assert.equal(organization['@type'], 'Organization');
+    assert.equal(organization.name, 'Sandbox Digital Labs');
+    assert.equal(organization.url, 'https://sandboxdigitallabs.com/');
+    assert.deepEqual(organization.sameAs, ['https://github.com/resp76']);
+  }
+  assert.equal(data.url, 'https://github.com/resp76/token-saver');
   assert.equal(data.codeRepository, 'https://github.com/resp76/token-saver');
 });
