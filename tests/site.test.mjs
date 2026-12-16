@@ -88,6 +88,7 @@ test('Peek QR page and its privacy policy are public, honest, and reachable', ()
   assert.match(read('sitemap.xml'), /peek-qr\/terms\//);
   const home = read(pages.home);
   assert.match(home, /<h2>Peek QR<\/h2>/, 'homepage products must list Peek QR');
+  assert.match(home, /<h2>CleanBill<\/h2>[\s\S]*apps\.apple\.com\/app\/id6839294510/, 'homepage products must list CleanBill with its App Store link');
   assert.match(home, /href="\/peek-qr\/"/);
   assert.match(read('sitemap.xml'), /peek-qr\/privacy\//);
 });
