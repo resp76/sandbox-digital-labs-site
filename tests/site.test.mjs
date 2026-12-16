@@ -266,3 +266,19 @@ test('Token-Saver is listed with free Mac plugin metadata and install commands',
   assert.equal(data.url, 'https://github.com/resp76/token-saver');
   assert.equal(data.codeRepository, 'https://github.com/resp76/token-saver');
 });
+
+test('CleanBill has its release banner, official badge and Smart App Banner', () => {
+  const html = read(pages.cleaningInvoice);
+  const band = /<section class="section product-band">([\s\S]*?)<\/section>/.exec(html)?.[1];
+  assert.ok(band);
+  assert.match(html, /<meta name="apple-itunes-app" content="app-id=6839294510">/);
+  assert.match(band, /Now on the App Store/);
+  assert.match(band, /Invoice from your phone before you leave the job/);
+  assert.equal([...band.matchAll(/<li>/g)].length, 6);
+  assert.match(band, /3 free, then \$5\.99 a month or \$39\.99 a year\./);
+  assert.match(band, /href="https:\/\/apps\.apple\.com\/app\/id6839294510" aria-label="Download CleanBill on the App Store"/);
+  assert.match(band, /<img src="\/cleaning-invoice\/app-store-badge\.svg" alt="Download on the App Store" height="48">/);
+  assert.match(read('cleaning-invoice/app-store-badge.svg'), /<title>Download_on_the_App_Store_Badge_US-UK_RGB_blk_4SVG_092917<\/title>/);
+  assert.doesNotMatch(html, /coming soon|free app|recurring|Tell me when it launches/i);
+  assert.match(html, /It’s free, there’s no sign-up/);
+});

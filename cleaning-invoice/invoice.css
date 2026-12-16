@@ -152,6 +152,12 @@
   .inv-sheet { font-size: 13px; }
 }
 
+/* Keep Apple's badge proportions and at least a quarter-height of clear space. */
+.product-band .band-inner > a { flex-shrink: 0; padding: 12px; }
+.product-band img { display: block; height: 48px; width: auto; }
+.product-band ul { padding-left: 24px; color: var(--muted); line-height: 1.7; }
+.product-band li + li { margin-top: 8px; }
+
 /* Print only the invoice sheet */
 @media print {
   @page { margin: 14mm; }
