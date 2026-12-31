@@ -101,11 +101,10 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.02em;
 }
 .brand-mark {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: linear-gradient(135deg, var(--accent), #ffb26b);
-  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.18);
+  flex: none;
+  width: 38px;
+  height: 26px;
+  background: url("/assets/logo.svg") center / contain no-repeat;
 }
 .brand-name { font-size: 15px; }
 .brand-footer .brand-name { font-size: 14px; }
@@ -133,6 +132,19 @@ a:hover { text-decoration: underline; }
   color: var(--text);
   align-items: center;
   justify-content: center;
+}
+.nav-toggle-lines {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+.nav-toggle-lines::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 2px solid currentColor;
 }
 
 /* Buttons */
