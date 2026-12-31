@@ -133,6 +133,19 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
 }
+.nav-toggle-lines {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  border-top: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+.nav-toggle-lines::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 2px solid currentColor;
+}
 
 /* Buttons */
 .btn {
